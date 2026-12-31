@@ -1,150 +1,114 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas For My Love ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إلى جنجونتي ❤️</title>
 <style>
+:root{--pink:#ff5c93;--red:#c51f4b;--gold:#ffd77a;--cream:#fff7ed}
 *{box-sizing:border-box}
-body{
- margin:0;text-align:center;color:white;
- font-family:Arial,sans-serif;
- background:linear-gradient(#071b35,#173c51,#6b283d);
- min-height:100vh;overflow-x:hidden;
-}
-main{padding:25px 15px;position:relative;z-index:2}
-h1{color:#ffe5a0;font-size:35px}
-p{line-height:2;font-size:19px}
-.card{
- max-width:600px;margin:20px auto;padding:22px;
- background:#ffffff18;border:1px solid #ffffff55;
- border-radius:25px;backdrop-filter:blur(8px);
-}
-button{
- background:#d92750;color:white;border:0;
- border-radius:30px;padding:14px 22px;
- font-size:17px;margin:8px;cursor:pointer;
-}
-button:hover{background:#ff5276}
-.tree{font-size:100px;animation:sway 3s infinite alternate}
-@keyframes sway{to{transform:rotate(5deg)}}
-.candy{font-size:35px}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
-.gallery{
- width:100%;max-width:330px;border-radius:22px;
- border:3px solid #ffe5a0;display:block;margin:15px auto;
-}
-.game{font-size:24px;min-height:60px}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 20% 10%,#4b1e54,#17142f 55%,#101a35);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:48px 48px;opacity:.22;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 500px}}
+header{text-align:center;padding:52px 18px 24px;position:relative}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);margin:10px 0;color:#ffe2a6;text-shadow:0 0 22px #ff6c9e}
+.sub{font-size:1.1rem;line-height:2;color:#ffeaf1;max-width:760px;margin:auto}
+.tree{font-size:5rem;filter:drop-shadow(0 0 18px #72ffb0);animation:sway 3s ease-in-out infinite;display:inline-block}
+@keyframes sway{50%{transform:rotate(5deg) scale(1.06)}}
+.wrap{width:min(1050px,92%);margin:auto}
+.panel{background:#ffffff12;border:1px solid #ffffff30;border-radius:24px;padding:22px;margin:18px 0;backdrop-filter:blur(8px);box-shadow:0 15px 45px #0003}
+h2{color:#ffe2a6;margin:0 0 14px;font-size:1.6rem}
+p{line-height:2}
+.photo{display:block;width:min(320px,100%);aspect-ratio:1/1;object-fit:cover;border-radius:24px;margin:15px auto;border:4px solid #ffd77a;box-shadow:0 0 30px #ff669a55}
+.photo-note{text-align:center;color:#ffe6ef;font-size:.9rem}
+.message{font-size:1.08rem;line-height:2.2;color:#fff7fa}
+.heartline{text-align:center;font-size:1.7rem;letter-spacing:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.game{background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:17px;min-height:190px}
+.game h3{margin:0 0 9px;color:#ffd77a}
+.game p{margin:5px 0 12px;color:#ffedf3;font-size:.94rem}
+button{border:0;border-radius:999px;background:linear-gradient(135deg,#ff78a7,#e83e78);color:white;padding:11px 18px;font-weight:bold;font-size:1rem;cursor:pointer;box-shadow:0 6px 18px #e83e7850}
+button:active{transform:scale(.97)}
+.result{margin-top:12px;min-height:40px;color:#ffe2a6;line-height:1.8}
+input{max-width:100%;border:1px solid #ffd1df;border-radius:12px;padding:10px;font-size:1rem;background:#fff;color:#381a2b}
+.big{font-size:2.2rem;text-align:center;margin:8px}
+footer{text-align:center;padding:30px 15px 55px;color:#ffe5ee;line-height:2}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff0f5;color:#8b1740;padding:12px 20px;border-radius:18px;display:none;z-index:5;box-shadow:0 5px 20px #0005}
+.float{position:fixed;bottom:-40px;z-index:0;pointer-events:none;animation:up 7s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+a{color:#ffe2a6}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
-<main>
-<div class="candy">🍬 ❤️ 🍭</div>
-<h1>🎄 Merry Christmas يا حبيبتي 🎄</h1>
-<h2>To My One And Only Love ❤️</h2>
-
-<div class="card">
+<header>
 <div class="tree">🎄</div>
-<h2>يا جنجونتي يا بسبوستي 🥹❤️</h2>
-<p>
-كل سنة وانتي معايا يا أجمل حاجة حصلتلي،
-وكل سنة وانتي حبيبتي ومراتي المستقبلية.
-أنا عايز أعيش معاكي كل السنين الجاية،
-وأفضل جنبك وأطمنك وأفرحك،
-وأشيل عنك أي هم أو زعل.
-</p>
-<p>
-انتي مش لوحدك أبداً، أنا معاكي،
-وهفضل أختارك كل يوم من أول وجديد.
-ونفسي السنة الجاية نكون مع بعض
-في حضن بعض ونحتفل سوا ❤️
-</p>
-<h1>Happy New Year 2027 🎆</h1>
-</div>
+<h1>كل سنة وإنتِ حبيبتي ❤️</h1>
+<p class="sub">يا جنجونتي يا بسبوستي… دي صفحة صغيرة من قلبي ليكي، فيها كلام كتير وألعاب ومفاجآت، وكل حاجة فيها بتقول إني بحبك.</p>
+<div class="heartline">❤️ 💗 ❤️ 💗 ❤️</div>
+</header>
 
-<div class="card">
-<h2>📸 صورتنا الحلوة</h2>
-<p>هنا هنحط صورة الأفاتار بتاعتنا ❤️</p>
-<label for="photo">اختاري صورتنا من موبايلك:</label>
-<input id="photo" type="file" accept="image/*">
-<img id="preview" class="gallery" hidden>
-</div>
+<main class="wrap">
+<section class="panel">
+<h2>صورتنا الحلوة 📸</h2>
+<img class="photo" src="couple.jpg" alt="صورتنا سوا" onerror="this.style.display='none';document.getElementById('photoHint').style.display='block'">
+<p id="photoHint" class="photo-note" style="display:none">ارفعي صورتكم في المستودع باسم <b>couple.jpg</b> عشان تظهر هنا ❤️</p>
+<p class="photo-note">أحلى صورة لأحلى اتنين في الدنيا.</p>
+</section>
 
-<div class="card">
-<h2>🎮 لعبة اختاري قلب</h2>
-<p>اختاري قلب وشوفي رسالتك!</p>
-<button onclick="heart()">❤️</button>
-<button onclick="heart()">💗</button>
-<button onclick="heart()">💕</button>
-<div class="game" id="heartResult">مستني اختيارك 🥰</div>
+<section class="panel">
+<h2>كلام من قلبي ليكي يا مراتي 💌</h2>
+<div class="message">
+<p>يا جنجونتي، إنتِ عارفة إنك بقيتي حتة كبيرة أوي من قلبي؟ وجودك في حياتي مخلّي لكل يوم طعم مختلف، وبقيت أستنى كلامك وضحكتك وأبسط تفاصيلك. أنا بحبك بكل حالاتك، في هزارك ودلعك وشقاوتك، وحتى في سكوتك.</p>
+<p>يا بسبوستي، عايزك دايمًا تبقي مطمنة. أنا جنبك، وهفضل أساندك وأسمعك وأطبطب عليكي. مش لازم تشيلي كل حاجة لوحدك، إحنا مع بعض، واللي يفرحك يفرحني واللي يتعبك هحاول أخففه عنك على قد ما أقدر.</p>
+<p>نفسي نعيش أيام كتير حلوة سوا، نضحك على حاجات صغيرة، نعمل ذكريات، ونحقق أحلامنا واحدة واحدة. نفسي كل سنة جديدة نكون أقرب لبعض، ونفضل نختار بعض مهما الدنيا اتغيرت.</p>
+<p>يا مراتي، أنا ممتن إنك في حياتي. بحب تفاصيلك اللي يمكن إنتِ نفسك مش واخدة بالك منها، وبحب إنك إنتِ بالذات. ربنا يخليكي ليا ويديم ضحكتك في حياتي. بحبك حب كبير أوي، أكبر من الكلام ده كله. ❤️</p>
 </div>
+<button onclick="newLove()">افتحي رسالة حب جديدة 💗</button>
+<div class="result" id="loveResult"></div>
+</section>
 
-<div class="card">
-<h2>🎁 لعبة سؤال الحب</h2>
-<p>مين أكتر واحدة جميلة في الدنيا؟</p>
-<button onclick="answer()">أنا طبعاً 😍</button>
-<div class="game" id="answerResult"></div>
+<section class="panel">
+<h2>🎮 يلا نلعب يا بسبوستي!</h2>
+<div class="grid">
+<div class="game"><h3>1. قلب الحظ ❤️</h3><p>اضغطي وشوفي قلبك هيقولك إيه.</p><button onclick="showRandom('heartResult',hearts)">اختاري قلبي</button><div class="result" id="heartResult"></div></div>
+<div class="game"><h3>2. الهدية السرية 🎁</h3><p>افتحي الهدية اللي مستنياكي.</p><button onclick="reveal('giftResult','مفاجأتك هي وعد مني: أفضل جنبك وأحاول أخلي أيامك أحنّ وأجمل. بحبك يا مراتي! ❤️')">افتحي الهدية</button><div class="result" id="giftResult"></div></div>
+<div class="game"><h3>3. اختاري ظرف 💌</h3><p>كل ظرف جواه رسالة مختلفة.</p><button onclick="showRandom('letterResult',letters)">اختاري ظرف</button><div class="result" id="letterResult"></div></div>
+<div class="game"><h3>4. اختبار الحب 🧠</h3><p>إيه أكتر حاجة نفسي أشوفها دايمًا؟</p><button onclick="reveal('quizResult','ضحكتك طبعًا! دي عندي بالدنيا كلها 😂❤️')">ضحكتي ولا زعلي؟</button><div class="result" id="quizResult"></div></div>
+<div class="game"><h3>5. كلمة السر 🔐</h3><p>خمني كلمة السر اللي بتفتح الرسالة.</p><input id="password" placeholder="اكتبي كلمة السر"><button onclick="checkPass()">افتحي</button><div class="result" id="passResult"></div></div>
+<div class="game"><h3>6. نجمة الأمنيات ⭐</h3><p>المسي النجمة وخدي أمنية.</p><button onclick="showRandom('wishResult',wishes)">المسي النجمة</button><div class="result" id="wishResult"></div></div>
+<div class="game"><h3>7. دولاب الحظ 🎡</h3><p>لفّي الدولاب وشوفي نصيبك.</p><button onclick="showRandom('wheelResult',prizes)">لفّي الدولاب</button><div class="result" id="wheelResult"></div></div>
+<div class="game"><h3>8. اجمعي القلوب 💕</h3><p>اضغطي على القلب 10 مرات عشان تكسبي.</p><div class="big" id="heartCount">0 / 10</div><button onclick="countHeart()">+ ❤️</button><div class="result" id="countResult"></div></div>
+<div class="game"><h3>9. سانتا مستخبي 🎅</h3><p>اضغطي على الصندوق عشان تلاقيه.</p><button onclick="reveal('santaResult','هووو هووو! سانتا بيقولك: إنتِ أحلى هدية في الدنيا! 🎅❤️')">دوري عليه</button><div class="result" id="santaResult"></div></div>
+<div class="game"><h3>10. اختاري لون قلب 💖</h3><p>اختاري لون وشوفي معناه.</p><button onclick="reveal('colorResult','القلب الوردي معناه الدلع والحنية… وده انتي يا بسبوستي! 💗')">وردي 💗</button> <button onclick="reveal('colorResult','القلب الأحمر معناه حب كبير ملوش آخر… وده ليكي إنتِ! ❤️')">أحمر ❤️</button><div class="result" id="colorResult"></div></div>
+<div class="game"><h3>11. تحدي الابتسامة 😊</h3><p>ابتسمي دلوقتي، دي مهمتك الوحيدة.</p><button onclick="reveal('smileResult','اتقفشتي بتبتسمي؟ خلاص كده أنا كسبت أحلى حاجة 😂❤️')">خلصت المهمة</button><div class="result" id="smileResult"></div></div>
+<div class="game"><h3>12. رسالة من المستقبل 💍</h3><p>افتحي رسالة صغيرة من أيامنا الجاية.</p><button onclick="reveal('futureResult','يا مراتي، فاكرة أيام الكريسماس دي؟ أنا لسه كل يوم بحبك أكتر، ولسه إنتِ أجمل اختياراتي. ❤️')">افتحي الرسالة</button><div class="result" id="futureResult"></div></div>
+<div class="game"><h3>13. لغز صغير 🧩</h3><p>إيه الحاجة اللي بتزيد كل ما أديها ليكي؟</p><button onclick="reveal('riddleResult','الحب طبعًا! كل ما أقولك بحبك، ألاقي حبي ليكي بيزيد أكتر. ❤️')">اظهري الإجابة</button><div class="result" id="riddleResult"></div></div>
+<div class="game"><h3>14. شجرة الأمنيات 🎄</h3><p>اختاري زينة من الشجرة.</p><button onclick="showRandom('treeResult',ornaments)">اختاري زينة</button><div class="result" id="treeResult"></div></div>
+<div class="game"><h3>15. الجائزة الكبرى 🏆</h3><p>وصلتي لآخر لعبة… افتحي جائزتك.</p><button onclick="reveal('grandResult','الجايزة الكبرى إنك تعرفي إن في قلب بيحبك وبيتمنى لك الخير والفرحة كل يوم. بحبك يا جنجونتي ويا مراتي! ❤️💍')">افتحي الجايزة</button><div class="result" id="grandResult"></div></div>
 </div>
+</section>
 
-<div class="card">
-<h2>💌 رسالة سرية</h2>
-<button onclick="secret()">افتحي هديتك 🎁</button>
-<p id="secretText"></p>
-</div>
-
-<div class="candy">🍭 🍬 🎅🏻 🎁 ❄️</div>
-<h2>بحبك يا بسبوستي ❤️</h2>
+<section class="panel" style="text-align:center">
+<h2>🎆 Happy New Year 2027 🎆</h2>
+<p class="message">كل سنة وإنتِ معايا يا جنجونتي، وكل سنة وضحكتك منورة أيامي. يا رب السنة الجديدة تكون مليانة راحة وفرحة ونجاحات لينا، ونفضل دايمًا سند لبعض. بحبك يا مراتي، ويا أحلى بسبوستي في الدنيا كلها. ❤️</p>
+<div class="big">💗 🎄 🎁 💍 🎁 🎄 💗</div>
+</section>
 </main>
-
+<footer>اتعملت بكل الحب… عشانك إنتِ وبسسس يا جنجونتي ❤️<br>من قلبي لقلبك، بحبك.</footer>
+<div id="toast"></div>
 <script>
-const messages=[
-"بحبك أكتر من كل نجوم السما ❤️",
-"انتي أحلى صدفة في حياتي 🥹",
-"نفسي أفضل في حضنك العمر كله 💗",
-"انتي بيتي وأماني وفرحتي ❤️"
-];
-function heart(){
- document.getElementById('heartResult').textContent=
- messages[Math.floor(Math.random()*messages.length)];
-}
-function answer(){
- document.getElementById('answerResult').textContent=
- "إجابة صح يا روح قلبي 😂❤️";
-}
-function secret(){
- document.getElementById('secretText').textContent=
- "يا مراتي، أنا معاكي في كل خطوة، وهنحقق أحلامنا سوا، وهفضل أحبك كل يوم أكتر من اليوم اللي قبله. ❤️";
-}
-document.getElementById('photo').addEventListener('change',e=>{
- const file=e.target.files[0];
- if(file){
- const img=document.getElementById('preview');
- img.src=URL.createObjectURL(file);
- img.hidden=false;
- }
-});
-const c=document.getElementById('snow'),ctx=c.getContext('2d');
-let flakes=[];
-function resize(){
- c.width=innerWidth;c.height=innerHeight;
- flakes=Array.from({length:90},()=>({
- x:Math.random()*c.width,y:Math.random()*c.height,
- r:Math.random()*3+1,s:Math.random()*2+0.5
- }));
-}
-function snow(){
- ctx.clearRect(0,0,c.width,c.height);
- ctx.fillStyle="white";
- flakes.forEach(f=>{
- ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
- f.y+=f.s;f.x+=Math.sin(f.y/30)*.5;
- if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}
- });
- requestAnimationFrame(snow);
-}
-resize();snow();addEventListener('resize',resize);
+const hearts=["إنتِ أجمل صدفة وأحلى نصيب في حياتي. ❤️","قلبي اختارك، وكل يوم بيأكدلي إنه اختار صح. 💗","ضحكتك عندي بالدنيا وما فيها. 😊","أنا في ضهرك، وفي صفك، وجنبك. دايمًا. ❤️","يا بسبوستي، وجودك بيخلّي الدنيا أحنّ. 🍬","بحبك في كل وقت، مش محتاج مناسبة عشان أقولها. 💞"];
+const letters=["يا مراتي، إنتِ بيتي وراحتي وأجمل حكاياتي. 💌","نفسي أكون سبب في ضحكتك واطمئنان قلبك. ❤️","مهما كان يومك طويل، افتكري إن في حد بيحبك وبيتمنالك الخير. 🥹","إنتِ مش محتاجة تبقي مثالية، أنا بحبك زي ما إنتِ. 💗","كل أحلامي الحلوة فيها إنتِ. ✨"];
+const wishes=["أتمنى قلبك يفضل مرتاح ومبسوط. ⭐","أتمنى نحقق أحلامنا سوا واحدة واحدة. 🌟","أتمنى الضحكة متفارقش وشك أبدًا. 💛","أتمنى أفضل دايمًا أكون سند ليكي. ❤️"];
+const prizes=["كسبتي حضن كبير أوي 🤗","كسبتي بوسة على راسك يا بسبوستي 😘","كسبتي يوم كله ضحك ودلع 😂","كسبتي رسالة حب مخصوص ليكي 💌","كسبتي وعد إني أفضل أختارك كل يوم ❤️"];
+const ornaments=["النجمة بتقولك: إنتِ نور أيامي. ⭐","الجرس بيقولك: ضحكتك أحلى موسيقى. 🔔","الكرة الحمرا بتقولك: قلبي ليكي. ❤️","الكاندي بيقولك: يا أحلى حاجة وسكر أيامي. 🍬"];
+const loves=["يا جنجونتي، بحبك أكتر من أي كلام ممكن يتقال. ❤️","يا بسبوستي، خليكي دايمًا عارفة إنك غالية أوي عندي. 💗","أنا مش بوعدك إن كل الأيام هتبقى سهلة، بس بوعدك إني أحاول أكون جنبك فيها. 🥹","يا مراتي، نفسي نكبر وإحنا لسه بنضحك ونهزر ونحب بعض بنفس الشغف. 💍","إنتِ دعوة حلوة في حياتي، وربنا يديمك نعمة. ❤️","كل تفصيلة فيكي ليها مكان خاص في قلبي. 💌"];
+function showRandom(id,arr){document.getElementById(id).textContent=arr[Math.floor(Math.random()*arr.length)]}
+function reveal(id,msg){document.getElementById(id).textContent=msg}
+function newLove(){showRandom('loveResult',loves)}
+function checkPass(){let v=document.getElementById('password').value.trim().toLowerCase();document.getElementById('passResult').textContent=(v==='بحبك'||v==='جنجونتي'||v==='love')?'الباب اتفتح! الرسالة السرية: إنتِ حبيبتي ومراتي وأجمل حاجة في حياتي. ❤️':'مش دي كلمة السر يا بسبوستي… جربي «بحبك» 😉'}
+let count=0;function countHeart(){if(count<10)count++;document.getElementById('heartCount').textContent=count+' / 10';if(count===10)document.getElementById('countResult').textContent='كسبتي! خدي مليون قلب وحب من قلبي ليكي. ❤️❤️❤️'}
+setInterval(()=>{let e=document.createElement('div');e.className='float';e.textContent=['❤️','❄️','💗','🍬','⭐'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),7000)},900);
 </script>
 </body>
 </html>
