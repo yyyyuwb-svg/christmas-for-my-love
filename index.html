@@ -1,60 +1,150 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Christmas Love ❤️</title>
+<title>Christmas For My Love ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;text-align:center;color:white;font-family:Arial;background:radial-gradient(circle at top,#234d3b,#071b18);min-height:100vh;overflow-x:hidden}
-h1{color:#ffd878}
-.tree{font-size:110px;filter:drop-shadow(0 0 15px gold);animation:glow 2s infinite alternate}
-@keyframes glow{to{filter:drop-shadow(0 0 30px gold)}}
-.card{margin:20px auto;padding:25px;width:90%;max-width:550px;background:#ffffff15;border:1px solid #ffffff40;border-radius:25px}
-p{line-height:2;font-size:18px}
-button{background:#d62e48;color:white;border:0;padding:15px 25px;border-radius:30px;font-size:17px}
-.snow{position:fixed;top:-20px;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh)}}
+body{
+ margin:0;text-align:center;color:white;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(#071b35,#173c51,#6b283d);
+ min-height:100vh;overflow-x:hidden;
+}
+main{padding:25px 15px;position:relative;z-index:2}
+h1{color:#ffe5a0;font-size:35px}
+p{line-height:2;font-size:19px}
+.card{
+ max-width:600px;margin:20px auto;padding:22px;
+ background:#ffffff18;border:1px solid #ffffff55;
+ border-radius:25px;backdrop-filter:blur(8px);
+}
+button{
+ background:#d92750;color:white;border:0;
+ border-radius:30px;padding:14px 22px;
+ font-size:17px;margin:8px;cursor:pointer;
+}
+button:hover{background:#ff5276}
+.tree{font-size:100px;animation:sway 3s infinite alternate}
+@keyframes sway{to{transform:rotate(5deg)}}
+.candy{font-size:35px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.gallery{
+ width:100%;max-width:330px;border-radius:22px;
+ border:3px solid #ffe5a0;display:block;margin:15px auto;
+}
+.game{font-size:24px;min-height:60px}
 </style>
 </head>
 <body>
-<h1>To My Beautiful Girl ❤️</h1>
+<canvas id="snow"></canvas>
+<main>
+<div class="candy">🍬 ❤️ 🍭</div>
+<h1>🎄 Merry Christmas يا حبيبتي 🎄</h1>
+<h2>To My One And Only Love ❤️</h2>
+
+<div class="card">
 <div class="tree">🎄</div>
-<h2>My Christmas Queen 👑</h2>
-<div class="card">
-<h2>يا جنجونتي يا بسبوستي ❤️</h2>
+<h2>يا جنجونتي يا بسبوستي 🥹❤️</h2>
 <p>
-كل سنة وإنتي حبيبتي وأجمل نعمة في حياتي.
-<br><br>
-عايزك تعرفي إن أنا جنبك ومعاكي،
-وهفضل أطمنك وأحبك وأعمل كل اللي أقدر عليه
-عشان أشوف ضحكتك.
-<br><br>
-نفسي كل كريسماس يعدي وإحنا مع بعض،
-وكل سنة نكون أقرب لبعض،
-لحد ما نبقى في بيت واحد ونحتفل سوا.
-<br><br>
-بحبك أوي يا روحي، وإنتي أجمل هدية
-ربنا بعتهالي ❤️
+كل سنة وانتي معايا يا أجمل حاجة حصلتلي،
+وكل سنة وانتي حبيبتي ومراتي المستقبلية.
+أنا عايز أعيش معاكي كل السنين الجاية،
+وأفضل جنبك وأطمنك وأفرحك،
+وأشيل عنك أي هم أو زعل.
 </p>
+<p>
+انتي مش لوحدك أبداً، أنا معاكي،
+وهفضل أختارك كل يوم من أول وجديد.
+ونفسي السنة الجاية نكون مع بعض
+في حضن بعض ونحتفل سوا ❤️
+</p>
+<h1>Happy New Year 2027 🎆</h1>
 </div>
+
 <div class="card">
-<h1>🎆 Happy New Year 2027 🎆</h1>
-<p>سنة جديدة وإنتي حبيبتي، ويا رب نحقق كل أحلامنا سوا.</p>
-<div style="font-size:55px">💍❤️🎄</div>
-<h2>Forever Yours ❤️</h2>
+<h2>📸 صورتنا الحلوة</h2>
+<p>هنا هنحط صورة الأفاتار بتاعتنا ❤️</p>
+<label for="photo">اختاري صورتنا من موبايلك:</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" class="gallery" hidden>
 </div>
-<button onclick="alert('بحبك يا جنجونتي ❤️')">اضغطي هنا يا أميرتي 💌</button>
+
+<div class="card">
+<h2>🎮 لعبة اختاري قلب</h2>
+<p>اختاري قلب وشوفي رسالتك!</p>
+<button onclick="heart()">❤️</button>
+<button onclick="heart()">💗</button>
+<button onclick="heart()">💕</button>
+<div class="game" id="heartResult">مستني اختيارك 🥰</div>
+</div>
+
+<div class="card">
+<h2>🎁 لعبة سؤال الحب</h2>
+<p>مين أكتر واحدة جميلة في الدنيا؟</p>
+<button onclick="answer()">أنا طبعاً 😍</button>
+<div class="game" id="answerResult"></div>
+</div>
+
+<div class="card">
+<h2>💌 رسالة سرية</h2>
+<button onclick="secret()">افتحي هديتك 🎁</button>
+<p id="secretText"></p>
+</div>
+
+<div class="candy">🍭 🍬 🎅🏻 🎁 ❄️</div>
+<h2>بحبك يا بسبوستي ❤️</h2>
+</main>
+
 <script>
-for(let i=0;i<35;i++){
-let s=document.createElement('div');
-s.className='snow';
-s.textContent='❄';
-s.style.left=Math.random()*100+'vw';
-s.style.animationDuration=(4+Math.random()*7)+'s';
-s.style.animationDelay=Math.random()*5+'s';
-document.body.appendChild(s);
+const messages=[
+"بحبك أكتر من كل نجوم السما ❤️",
+"انتي أحلى صدفة في حياتي 🥹",
+"نفسي أفضل في حضنك العمر كله 💗",
+"انتي بيتي وأماني وفرحتي ❤️"
+];
+function heart(){
+ document.getElementById('heartResult').textContent=
+ messages[Math.floor(Math.random()*messages.length)];
 }
+function answer(){
+ document.getElementById('answerResult').textContent=
+ "إجابة صح يا روح قلبي 😂❤️";
+}
+function secret(){
+ document.getElementById('secretText').textContent=
+ "يا مراتي، أنا معاكي في كل خطوة، وهنحقق أحلامنا سوا، وهفضل أحبك كل يوم أكتر من اليوم اللي قبله. ❤️";
+}
+document.getElementById('photo').addEventListener('change',e=>{
+ const file=e.target.files[0];
+ if(file){
+ const img=document.getElementById('preview');
+ img.src=URL.createObjectURL(file);
+ img.hidden=false;
+ }
+});
+const c=document.getElementById('snow'),ctx=c.getContext('2d');
+let flakes=[];
+function resize(){
+ c.width=innerWidth;c.height=innerHeight;
+ flakes=Array.from({length:90},()=>({
+ x:Math.random()*c.width,y:Math.random()*c.height,
+ r:Math.random()*3+1,s:Math.random()*2+0.5
+ }));
+}
+function snow(){
+ ctx.clearRect(0,0,c.width,c.height);
+ ctx.fillStyle="white";
+ flakes.forEach(f=>{
+ ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+ f.y+=f.s;f.x+=Math.sin(f.y/30)*.5;
+ if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}
+ });
+ requestAnimationFrame(snow);
+}
+resize();snow();addEventListener('resize',resize);
 </script>
 </body>
 </html>
